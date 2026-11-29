@@ -10,7 +10,9 @@ Rules every change must keep. Reviewed Oct 2026.
 | `save_post` -> `on_save_post()` | product editors | product post type, not autosave/revision, `edit_post`, nonce `lc-panel-security`, every field sanitized |
 | `lpr_get_popup_data` (admin-ajax, nopriv) | public | nonce `lc-ajax-modal`, `is_public_product()` (published, not hidden, not password protected; or user can edit) |
 | `wc-ajax=lpr_tracking_data` | public | nonce `lc-ajax-modal`, max 30 IDs, `is_public_product()` per ID |
-| `lc_ajax_add_to_cart` (admin-ajax, nopriv) | public | no nonce (same as WooCommerce core add to cart) |
+| `lc_ajax_add_to_cart` (admin-ajax, nopriv) | public | no nonce (same as WooCommerce core add to cart). Grouped quantities go through `absint()` / `wc_stock_amount()`; text or array values count as 0 |
+| Pro `wc-ajax=lpr_track` (analytics views and clicks) | public | nonce `lc-ajax-modal`, public products only, max 50. With Free 3.7.2+ each product needs the signature printed with its list (`Tracker::token()`), so only lists the store really showed are counted |
+| Pro `wc-ajax=lpr_offer_toggle` | public | nonce `lpr-places`. Only a product the offer shows now, or one the same rules could show while fewer than `checkout_offer_number` offer products are in the cart. The source comes from the offer, never the request |
 | Settings pages / `options.php` | `manage_options` | core options nonce, `sanitize_settings()` |
 | Reset Colors (`?action=rest_color`) | `manage_options` | nonce `lpr_reset_colors` |
 | Pro `lpr_license` (admin-ajax, POST) | `manage_options` | nonce `license-nonce`, action whitelist, server-side URL/instance |

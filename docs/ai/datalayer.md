@@ -50,6 +50,10 @@ Each push is preceded by `{ecommerce: null}`. Payload:
 - `lpr_datalayer_item` (`$item, $product`): change any item field.
 - `lpr_datalayer_item_id_type` ('id'): `'sku'` uses the SKU as `item_id` (variations too).
 - `lpr_datalayer_item_list_name` ('Product Recommendations Popup').
+- `lpr_datalayer_data` (`$data, $product_id, $recommended_products_id, $list`, since 3.7.2):
+  the whole block before it is printed, for the popup, the drawer and every place. Free
+  defines `LPR_DATALAYER_DATA_FILTER` so Pro knows the filter is there. Pro's analytics adds
+  `track` (`"source:product"` => signature) with it; see Pro `analytics/README.md`.
 
 ## Not covered
 

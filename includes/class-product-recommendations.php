@@ -1087,6 +1087,17 @@ final class Product_Recommendations {
 			$data['sources'] = (object) array_map('strval', $list['sources']);
 		}
 
+		/**
+		 * The data block printed with a recommendation list (popup, drawer and every place).
+		 *
+		 * @since 3.7.2
+		 * @param array $data                    What is printed as JSON.
+		 * @param int   $product_id              Product the list is for.
+		 * @param array $recommended_products_id Products in the list.
+		 * @param array $list                    id, name and sources (product => source) of the list.
+		 */
+		$data = (array) apply_filters('lpr_datalayer_data', $data, $product_id, $recommended_products_id, $list);
+
 		echo '<script type="application/json" class="lpr-datalayer-data">' . wp_json_encode($data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) . '</script>';
 	}
 

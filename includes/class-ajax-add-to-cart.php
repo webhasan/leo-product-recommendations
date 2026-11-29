@@ -184,7 +184,11 @@ class Ajax_Add_To_Cart {
 			$quantity_set = false;
 
 			foreach ($items as $item => $quantity) {
-				if ($quantity <= 0) {
+				// Same as WooCommerce's own grouped handler: whole numbers only. Text or an
+				// array posted as a quantity counts as 0 instead of reaching the cart.
+				$item = absint($item);
+				$quantity = is_scalar($quantity) ? wc_stock_amount($quantity) : 0;
+				if (!$item || $quantity <= 0) {
 					continue;
 				}
 				$quantity_set = true;

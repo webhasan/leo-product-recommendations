@@ -3,9 +3,9 @@
  * Plugin Name: Leo Product Recommendations: Upsell & Cross-sell Popup for WooCommerce
  * Plugin URI: https://leocoder.com/leo-product-recommendations
  * Description: Shows upsell and cross-sell products in a popup right after add to cart, so shoppers can add more to their order in one click.
- * Version: 3.7.1
+ * Version: 3.7.2
  * Requires at least: 6.6
- * Requires PHP: 7.4
+ * Requires PHP: 8.0
  * Author: Md Hasanuzzaman
  * Author URI: https://leocoder.com/
  * Text Domain: leo-product-recommendations
@@ -44,6 +44,15 @@ if (!defined('LPR_SETTINGS_API_VERSION')) {
  */
 if (!defined('LPR_DISPLAY_API_VERSION')) {
     define('LPR_DISPLAY_API_VERSION', 1);
+}
+
+/**
+ * Data block filter (3.7.2+): the lpr_datalayer_data filter on the JSON block printed with
+ * every recommendation list. Pro's analytics signs the products in it, and checks this
+ * before it asks for those signatures.
+ */
+if (!defined('LPR_DATALAYER_DATA_FILTER')) {
+    define('LPR_DATALAYER_DATA_FILTER', 1);
 }
 
 /**
