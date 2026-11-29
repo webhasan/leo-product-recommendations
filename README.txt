@@ -162,14 +162,27 @@ Yes. Copy a file from the plugin's `templates` folder to `your-theme/lpr/templat
 == Upgrade Notice ==
 
 = 3.7.2 =
-Needs PHP 8.0 or newer. Fixes a server error with grouped products. Using Pro? Update it to 3.7.2 after this update.
+Needs PHP 8.0 or newer. Adds a compact cart page list and one dropdown for each product option, with fixes for the cart page and grouped products. Using Pro? Update it to 3.7.2 after this update.
 
 == Changelog ==
 
 = 3.7.2 =
-* Change: The plugin now needs PHP 8.0 or newer. Stores on PHP 7.4 keep version 3.7.1 until PHP is updated.
+* Change: The plugin now needs PHP 8.0 or newer. Stores on PHP 7.4 are not offered this update until PHP is updated.
 * Fix: A request to add a grouped product with a quantity that is not a number caused a server error. It now gets the normal "choose the quantity" message.
 * Developer: `lpr_datalayer_data` filter for the data printed with each recommendation list. Pro uses it to count only the recommendations your store really showed.
+
+= 3.7.1 =
+* New: The cart page shows recommendations as a compact list next to the cart, so they don't push the totals and checkout button down. Choose List, Grid or Slider in More Places > Cart Page. New installs get the list. Stores that saved their settings before this update keep the grid until they switch.
+* New: Variable products get one dropdown for each option, named after it ("Choose Color", "Choose Size"), in the popup and on the cart page. The price follows the choice, and options that are out of stock can't be picked.
+* New: Products with "Any" options (for example "Any Size") can be added from the popup and the cart page. The shopper picks the option there instead of opening the product page.
+* New: With Pro, every color of the modern popup can be changed: background, text, lines, check mark, Add buttons, View cart and Checkout buttons, close button, arrows and the page overlay.
+* Improvement: Adding from the modern popup feels quicker: the Add button shows a spinner and then a tick, the product image flies to the cart, and the subtotal updates when it lands.
+* Fix: On the cart page WooCommerce's own "You may be interested in" products showed next to ours, sometimes twice. They are now hidden while our cart recommendations are on.
+* Fix: The cart page layout broke in some themes, such as Storefront, Kadence and Blocksy. It now fits the cart in classic and block themes.
+* Fix: The cart page ignored "Number of products" and could show nothing after the shopper removed products. It now shows the number you set, and removed products are offered again at the end of the list.
+* Fix: On the block cart page, adding a recommended product reloaded the whole page. The cart now updates in place.
+* Fix: With 2 or 3 products, grid and slider cards stretched across the whole row. Cards now keep the size of a 4-column row.
+* Developer: `lpr_variation_menu_label`, `lpr_cart_hide_wc_cross_sells` and `lpr_popup_modern_colors` filters. The `lpr_variation_change` event fires when a shopper changes an option.
 
 
 Older versions are listed in changelog.txt.
